@@ -20,7 +20,8 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            "cam_test=cam_test.cam_sub_test:main"
+            "cam_test=cam_test.cam_sub_test:main",
+            "yolo_detect=cam_test.yolo_detect:main"
         ],
     },
 )
