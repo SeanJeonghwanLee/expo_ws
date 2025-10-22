@@ -13,7 +13,6 @@ find_package(rosidl_default_generators REQUIRED)
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/Detection.msg"
   "msg/DetectionArray.msg"
-  # 메시지가 의존하는 다른 패키지 명시
   DEPENDENCIES std_msgs vision_msgs
 )
 
