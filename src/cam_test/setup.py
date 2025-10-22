@@ -20,7 +20,6 @@ setup(
         (os.path.join('share', package_name, 'config'), 
             glob(os.path.join('config', '*.yaml'))),
     ],
-    # ----------------------------------------
 
     install_requires=['setuptools'],
     zip_safe=True,
@@ -29,8 +28,6 @@ setup(
     description='TODO: Package description',
     license='TODO: License declaration',
     tests_require=['pytest'],
-    
-    # 이 부분은 이전에 수정했던 entry_points 입니다.
     entry_points={
         'console_scripts': [
             'cam_test = cam_test.cam_test_node:main',
