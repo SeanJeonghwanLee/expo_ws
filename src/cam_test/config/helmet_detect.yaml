@@ -1,0 +1,6 @@
+helmet_detect_node:
+  ros__parameters:
+    model_path: "/home/user/expo_ws/src/cam_test/models/helmet_model.engine" 
+    confidence_threshold: 0.6
+    image_topic: "/camera/color/image_raw"
+    publish_debug_image: True

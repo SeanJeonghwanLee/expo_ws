@@ -21,7 +21,7 @@ setup(
     entry_points={
         'console_scripts': [
             "cam_test=cam_test.cam_sub_test:main",
-            "yolo_detect=cam_test.yolo_detect:main"
+            "helmet_detect=cam_test.helmet_detect:main"
         ],
     },
 )
