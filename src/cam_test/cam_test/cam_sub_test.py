@@ -18,7 +18,7 @@ class ImageSubscriber(Node):
         
         self.img_sub = self.create_subscription(
             CompressedImage,
-            '/camera/color/image_raw/compressed',
+            '/out/compressed',
             self.listener_callback,
             qos
         )
