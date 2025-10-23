@@ -5,7 +5,7 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
     config_dir = os.path.join(get_package_share_directory('cam_test'), 'config')
-    param_file = os.path.join(config_dir, 'head_gear_params.yaml')
+    param_file = os.path.join(config_dir, 'helmet_params.yaml')
 
     return LaunchDescription([
         Node(

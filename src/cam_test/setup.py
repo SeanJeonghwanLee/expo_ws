@@ -1,13 +1,13 @@
 import os
 from glob import glob
-from setuptools import setup
+from setuptools import setup, find_packages
 
 package_name = 'cam_test'
 
 setup(
     name=package_name,
     version='0.0.0',
-    packages=[package_name],
+    packages=find_packages(exclude=['test']),
     
     data_files=[
         ('share/ament_index/resource_index/packages',
@@ -30,9 +30,9 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'cam_test = cam_test.cam_test_node:main',
-            'cam_sub = cam_test.cam_sub_node:main',
-            'helmet_detect = cam_test.helmet_detect_node:main',
+            'cam_test = cam_test.cam_test:main',
+            'cam_sub = cam_test.cam_sub_test:main',
+            'helmet_detect = cam_test.helmet_detect:main',
         ],
     },
 )

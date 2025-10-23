@@ -106,10 +106,10 @@ class HelmetDetectNode(Node):
                 x1, y1, x2, y2 = bbox_xyxy
                 
                 bbox_msg = BoundingBox2D()
-                bbox_msg.center.position.x = (x1 + x2) / 2.0
-                bbox_msg.center.position.y = (y1 + y2) / 2.0
-                bbox_msg.size_x = x2 - x1
-                bbox_msg.size_y = y2 - y1
+                bbox_msg.center.x = (x1 + x2) / 2.0
+                bbox_msg.center.y = (y1 + y2) / 2.0
+                bbox_msg.size_x = float(x2 - x1)
+                bbox_msg.size_y = float(y2 - y1)
                 detection_msg.bbox = bbox_msg
                 
                 detection_array_msg.detections.append(detection_msg)

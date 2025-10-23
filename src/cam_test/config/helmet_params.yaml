@@ -1,6 +1,6 @@
 helmet_detect_node: 
   ros__parameters:
-    model_path: "~/Downloads/yolo_model/best_helmet.pt" # 로컬 PC 경로
+    model_path: "~/Downloads/yolo_model/best_helmet.pt"
     confidence_threshold: 0.6
-    image_topic: "/out/compressed" # <-- 토픽 이름 변경
+    image_topic: "/out/compressed" 
     publish_debug_image: True
