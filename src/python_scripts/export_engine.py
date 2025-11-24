@@ -9,7 +9,7 @@ model = YOLO(args.model_path)
 
 engine_path = model.export(
     format="engine",
-    imgsz=(640, 480),
+    imgsz=640,
     device=0,
     half=True,
     dynamic=False,
