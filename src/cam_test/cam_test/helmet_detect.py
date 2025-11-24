@@ -12,13 +12,14 @@ from vision_msgs.msg import BoundingBox2D
 from std_msgs.msg import Header
 
 import numpy as np
+import time
 
 class HelmetDetectNode(Node):
 
     def __init__(self):
         super().__init__('helmet_detect_node')
 
-        self.declare_parameter('model_path', '/home/physicalhai/Downloads/yolo_model/best_helmet.pt')
+        self.declare_parameter('model_path', '/home/unitree/yolo_models/medium_best.pt')
         self.declare_parameter('confidence_threshold', 0.6)
 
         self.declare_parameter('image_topic', '/out/compressed') 
@@ -72,8 +73,15 @@ class HelmetDetectNode(Node):
                 '~/head_debug_image', 
                 10
             )
+        
+        self.start_time = time.time()
+        self.frame_cnt = 0
+        self.latencies = []
 
     def image_callback(self, msg: CompressedImage):
+        start = time.time()
+        self.frame_cnt += 1
+
         self.get_logger().debug("Received compressed image frame.")
         
         try:
@@ -84,7 +92,6 @@ class HelmetDetectNode(Node):
             self.get_logger().error(f"CV Bridge error: {e}")
             return
 
-        
         results = self.model(cv_image, conf=self.conf_threshold, verbose=False)
         detection_array_msg = DetectionArray()
         detection_array_msg.header = msg.header
@@ -120,6 +127,9 @@ class HelmetDetectNode(Node):
                     label = f"{class_name}: {detection_msg.confidence:.2f}"
                     cv2.putText(debug_image, label, (int(x1), int(y1)-10), 
                                 cv2.FONT_HERSHEY_SIMPLEX, 0.9, color, 2)
+        end = time.time()
+        self.latencies.append(end-start)
+        elapsed = end - self.start_time
 
         if len(detection_array_msg.detections) > 0:
             self.detection_publisher.publish(detection_array_msg)
@@ -131,6 +141,15 @@ class HelmetDetectNode(Node):
                 self.debug_image_publisher.publish(debug_img_msg)
             except Exception as e:
                 self.get_logger().error(f"Failed to publish debug image: {e}")
+
+        if elapsed >= 10:
+            avg_fps = self.frame_cnt / elapsed
+            avg_latency = np.mean(self.latencies)
+            self.get_logger().info(f"AVG(30sec) fps : {avg_fps:.1f} | latency : {avg_latency*1000:.2f} ms")
+
+            self.start_time = time.time()
+            self.frame_cnt = 0
+            self.latencies = []
 
 def main(args=None):
     rclpy.init(args=args)
